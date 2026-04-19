@@ -113,7 +113,7 @@ function openInvitation() {
 // Background music
 function playBackgroundMusic() {
   // Using a simple audio element with a free wedding music
-  const audio = new Audio("https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3");
+  const audio = new Audio("/assets/music.mp3");
   audio.loop = true;
   audio.volume = 0.3;
 
