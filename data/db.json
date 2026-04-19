@@ -1,0 +1,51 @@
+{
+  "settings": {
+    "bride_name": "Herliza",
+    "groom_name": "Muhardi",
+    "bride_full_name": "Herliza Agustin, S.E,. M.E",
+    "groom_full_name": "Muhardi Tanjung, S.T",
+    "bride_parents": "Putri dari Bapak Albadri & Ibu Emliwati",
+    "groom_parents": "Putra dari Bapak Harizal Angku Sati & Ibu Kasimar",
+    "akad_date": "2026-06-06",
+    "akad_time": "08:00",
+    "reception_date": "2026-06-06",
+    "reception_time": "10:00",
+    "reception_end_time": "20:00",
+    "venue": "Masjid Raya bingkudu",
+    "venue_address": "Masjid Raya bingkudu, jorong bingkudu, canduang koto laweh kec. Candung kabupaten agam",
+    "maps_url": "https://www.google.com/maps/place/masjid+raya+bingkudu/@-0.3115092,100.4714228,17z/data=!3m1!4b1!4m6!3m5!1s0x2fd537c871715f39:0xdf2562bd8db36459!8m2!3d-0.3115092!4d100.4739977!16s%2Fg%2F1pv0qghj?entry=ttu&g_ep=EgoyMDI2MDQwOC4wIKXMDSoASAFQAw%3D%3D",
+    "love_story": "Kami pertama kali bertemu di bangku kuliah pada tahun 2018. Pertemuan yang tak terduga itulah yang akhirnya membawa kami ke jenjang yang lebih serius. Dengan penuh rasa syukur, kami mengundang Bapak/Ibu/Saudara/i untuk turut hadir dan memberikan doa restu di hari bahagia kami.",
+    "primary_color": "#8b5e3c",
+    "secondary_color": "#d4af37",
+    "music_enabled": true
+  },
+  "gallery": [
+    {
+      "id": "1",
+      "filename": "photo1.jpg",
+      "caption": "Foto Prewedding 1"
+    },
+    {
+      "id": "2",
+      "filename": "photo2.jpg",
+      "caption": "Foto Prewedding 2"
+    },
+    {
+      "id": "3",
+      "filename": "photo3.jpg",
+      "caption": "Foto Prewedding 3"
+    }
+  ],
+  "rsvp": [
+    {
+      "id": "1775961261637",
+      "name": "Aditya ahmad nugraha Tamu",
+      "attendance": "hadir",
+      "guests_count": "1",
+      "notes": "Selamat ya",
+      "created_at": "2026-04-12T02:34:21.637Z"
+    }
+  ],
+  "wishes": [],
+  "guests": []
+}

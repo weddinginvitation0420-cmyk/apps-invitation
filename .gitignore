@@ -1,0 +1,4 @@
+node_modules/
+# .env # Removed by Orchids to allow .env files
+*.log
+.DS_Store

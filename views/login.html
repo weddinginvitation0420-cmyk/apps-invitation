@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login – Undangan Pernikahan</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Lato:wght@300;400;700&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #8B5E3C;
+      --secondary: #D4AF37;
+      --dark: #2C1A0E;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Lato', sans-serif;
+      min-height: 100vh;
+      background: url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1920&q=80') center/cover no-repeat fixed;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background: linear-gradient(135deg, rgba(44,26,14,0.9), rgba(139,94,60,0.85));
+    }
+    .login-wrapper {
+      position: relative; z-index: 2;
+      width: 100%; max-width: 440px;
+      padding: 1rem;
+    }
+    .login-card {
+      background: white;
+      border-radius: 20px;
+      padding: 3rem 2.5rem;
+      box-shadow: 0 25px 80px rgba(0,0,0,0.4);
+      position: relative;
+      overflow: hidden;
+    }
+    .login-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+    }
+    .login-logo {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.5rem;
+      color: var(--secondary);
+      margin-bottom: 0.25rem;
+    }
+    .login-subtitle {
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 2rem;
+    }
+    .form-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--dark);
+      letter-spacing: 0.05em;
+    }
+    .form-control {
+      border: 1.5px solid rgba(139,94,60,0.25);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      font-size: 0.95rem;
+      transition: all 0.3s;
+    }
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(139,94,60,0.12);
+    }
+    .input-group-text {
+      border: 1.5px solid rgba(139,94,60,0.25);
+      border-radius: 10px 0 0 10px;
+      background: #fdfaf7;
+      color: var(--primary);
+    }
+    .input-group .form-control { border-radius: 0 10px 10px 0; border-left: none; }
+    .input-group:focus-within .input-group-text {
+      border-color: var(--primary);
+    }
+    .btn-login {
+      background: linear-gradient(135deg, var(--primary), #a97c5b);
+      color: white; border: none;
+      padding: 0.85rem;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: all 0.3s;
+      width: 100%;
+    }
+    .btn-login:hover {
+      background: linear-gradient(135deg, #a97c5b, var(--primary));
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(139,94,60,0.35);
+    }
+    .alert-box {
+      border-radius: 10px;
+      font-size: 0.9rem;
+      padding: 0.75rem 1rem;
+    }
+    .back-link {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 0.85rem;
+      display: block; text-align: center;
+      margin-top: 1.5rem;
+      position: relative; z-index: 2;
+      transition: color 0.3s;
+    }
+    .back-link:hover { color: var(--secondary); }
+    .hint {
+      background: #fdf8ef;
+      border: 1px solid rgba(212,175,55,0.4);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      font-size: 0.8rem;
+      color: #666;
+      margin-top: 1rem;
+    }
+    .hint strong { color: var(--primary); }
+  </style>
+</head>
+<body>
+  <div class="login-wrapper">
+    <div class="login-card">
+      <div class="text-center">
+        <div class="login-logo">Admin</div>
+        <p class="login-subtitle">Panel Master – Undangan Pernikahan</p>
+      </div>
+
+      <div id="alertBox" class="alert alert-danger alert-box d-none" role="alert">
+        <i class="fas fa-exclamation-triangle me-2"></i>
+        <span id="alertMsg"></span>
+      </div>
+
+      <form id="loginForm" onsubmit="doLogin(event)">
+        <div class="mb-3">
+          <label class="form-label">Username</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="fas fa-user"></i></span>
+            <input type="text" class="form-control" id="username" placeholder="Masukkan username" value="admin" required />
+          </div>
+        </div>
+        <div class="mb-4">
+          <label class="form-label">Password</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="fas fa-lock"></i></span>
+            <input type="password" class="form-control" id="password" placeholder="Masukkan password" value="admin123" required />
+            <button type="button" class="btn btn-outline-secondary" onclick="togglePass()" style="border-radius:0 10px 10px 0; border: 1.5px solid rgba(139,94,60,0.25);">
+              <i class="fas fa-eye" id="eyeIcon"></i>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="btn-login" id="loginBtn">
+          <i class="fas fa-sign-in-alt me-2"></i>Masuk ke Panel Admin
+        </button>
+      </form>
+
+      <div class="hint">
+        <i class="fas fa-info-circle me-1"></i>
+        Default login: <strong>admin</strong> / <strong>admin123</strong>
+      </div>
+    </div>
+    <a href="/" class="back-link">
+      <i class="fas fa-arrow-left me-1"></i> Kembali ke Undangan
+    </a>
+  </div>
+
+  <script>
+    function togglePass() {
+      const pass = document.getElementById('password');
+      const icon = document.getElementById('eyeIcon');
+      if (pass.type === 'password') {
+        pass.type = 'text';
+        icon.className = 'fas fa-eye-slash';
+      } else {
+        pass.type = 'password';
+        icon.className = 'fas fa-eye';
+      }
+    }
+
+    async function doLogin(e) {
+      e.preventDefault();
+      const btn = document.getElementById('loginBtn');
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Memproses...';
+      btn.disabled = true;
+
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+
+      try {
+        const res = await fetch('/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          btn.innerHTML = '<i class="fas fa-check me-2"></i>Berhasil! Mengalihkan...';
+          btn.style.background = 'linear-gradient(135deg, #28a745, #20c997)';
+          setTimeout(() => window.location.href = '/admin', 800);
+        } else {
+          const alertBox = document.getElementById('alertBox');
+          document.getElementById('alertMsg').textContent = data.message;
+          alertBox.classList.remove('d-none');
+          btn.innerHTML = '<i class="fas fa-sign-in-alt me-2"></i>Masuk ke Panel Admin';
+          btn.disabled = false;
+        }
+      } catch (err) {
+        btn.innerHTML = '<i class="fas fa-sign-in-alt me-2"></i>Masuk ke Panel Admin';
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>
